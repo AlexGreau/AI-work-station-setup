@@ -87,6 +87,7 @@ Listed in `claude/settings.json`. Claude Code installs them the next time it sta
 | modern-web-guidance | Google Chrome's guidance toward current web platform APIs (preview) | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) |
 | frontend-design | Distinctive UI design guidance | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
 | skill-creator | Create and evaluate skills | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
+| emil | Emil Kowalski's UI motion and design skills: animate, review-animations, improve-animations… | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
 
 Manual equivalent, inside Claude Code:
 
@@ -97,6 +98,8 @@ Manual equivalent, inside Claude Code:
 /plugin install pstack@pstack-claude
 /plugin marketplace add GoogleChrome/modern-web-guidance
 /plugin install modern-web-guidance@googlechrome
+/plugin marketplace add emilkowalski/skills
+/plugin install emil@emilkowalski
 ```
 
 ## Not covered by this repo
