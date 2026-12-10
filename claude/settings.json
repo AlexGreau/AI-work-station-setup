@@ -6,7 +6,8 @@
     "ponytail": { "source": { "source": "github", "repo": "DietrichGebert/ponytail" } },
     "pstack-claude": { "source": { "source": "github", "repo": "michael-denyer/pstack-claude" } },
     "googlechrome": { "source": { "source": "github", "repo": "GoogleChrome/modern-web-guidance" } },
-    "emilkowalski": { "source": { "source": "github", "repo": "emilkowalski/skills" } }
+    "emilkowalski": { "source": { "source": "github", "repo": "emilkowalski/skills" } },
+    "skills": { "source": { "source": "github", "repo": "humanlayer/skills" } }
   },
   "enabledPlugins": {
     "ponytail@ponytail": true,
@@ -14,6 +15,9 @@
     "modern-web-guidance@googlechrome": true,
     "frontend-design@anthropic-plugin-directory": true,
     "skill-creator@anthropic-plugin-directory": true,
-    "emil@emilkowalski": true
+    "emil@emilkowalski": true,
+    "improve-claude-md@skills": true,
+    "visual-pr@skills": true,
+    "narrow-react-prop-types@skills": true
   }
 }

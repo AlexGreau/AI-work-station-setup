@@ -88,6 +88,9 @@ Listed in `claude/settings.json`. Claude Code installs them the next time it sta
 | frontend-design | Distinctive UI design guidance | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
 | skill-creator | Create and evaluate skills | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
 | emil | Emil Kowalski's UI motion and design skills: animate, review-animations, improve-animations… | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
+| improve-claude-md | HumanLayer: rewrites CLAUDE.md with `<important if>` blocks for better adherence | [humanlayer/skills](https://github.com/humanlayer/skills) |
+| visual-pr | HumanLayer: PRs with a concise visual outline for reviewers | [humanlayer/skills](https://github.com/humanlayer/skills) |
+| narrow-react-prop-types | HumanLayer: narrows React prop types to live code paths | [humanlayer/skills](https://github.com/humanlayer/skills) |
 
 Manual equivalent, inside Claude Code:
 
@@ -100,6 +103,10 @@ Manual equivalent, inside Claude Code:
 /plugin install modern-web-guidance@googlechrome
 /plugin marketplace add emilkowalski/skills
 /plugin install emil@emilkowalski
+/plugin marketplace add humanlayer/skills
+/plugin install improve-claude-md@skills
+/plugin install visual-pr@skills
+/plugin install narrow-react-prop-types@skills
 ```
 
 ## Not covered by this repo
