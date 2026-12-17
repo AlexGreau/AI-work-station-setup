@@ -31,6 +31,39 @@ Get-ChildItem (Join-Path $RepoDir "skills") -Directory | ForEach-Object {
 }
 Write-Host "Skills installed to $SkillsTarget"
 
+# --- User instructions (which-skill-when section, merged into ~/.claude/CLAUDE.md) ---
+$ClaudeMd = Join-Path $HOME ".claude\CLAUDE.md"
+$ClaudeSrcPath = Join-Path $RepoDir "CLAUDE.md"
+$MarkerStart = "<!-- ai-work-station-setup:start -->"
+$MarkerEnd = "<!-- ai-work-station-setup:end -->"
+New-Item -ItemType Directory -Force (Split-Path $ClaudeMd) | Out-Null
+$utf8 = New-Object System.Text.UTF8Encoding $false
+$srcText = [IO.File]::ReadAllText($ClaudeSrcPath)
+if (-not $srcText.EndsWith("`n")) { $srcText += "`n" }
+if (Test-Path $ClaudeMd) {
+    $backup = "$ClaudeMd.bak-$(Get-Date -Format yyyyMMdd-HHmmss)"
+    Copy-Item $ClaudeMd $backup
+    Write-Host "Backed up existing user instructions to $backup"
+    $existing = [IO.File]::ReadAllText($ClaudeMd)
+    $startIdx = $existing.IndexOf($MarkerStart)
+    $endIdx = $existing.IndexOf($MarkerEnd)
+    if ($startIdx -ge 0 -and $endIdx -gt $startIdx) {
+        $after = $endIdx + $MarkerEnd.Length
+        $updated = $existing.Substring(0, $startIdx) + $srcText.TrimEnd("`r", "`n") + $existing.Substring($after)
+        if (-not $updated.EndsWith("`n")) { $updated += "`n" }
+    } elseif ([string]::IsNullOrEmpty($existing)) {
+        $updated = $srcText
+    } else {
+        if ($existing.EndsWith("`n")) { $sep = "`n" } else { $sep = "`n`n" }
+        $updated = $existing + $sep + $srcText
+        if (-not $updated.EndsWith("`n")) { $updated += "`n" }
+    }
+    [IO.File]::WriteAllText($ClaudeMd, $updated, $utf8)
+} else {
+    [IO.File]::WriteAllText($ClaudeMd, $srcText, $utf8)
+}
+Write-Host "User instructions merged into $ClaudeMd"
+
 # --- Settings + plugins (merged into ~/.claude/settings.json; Claude installs plugins on next start) ---
 $ClaudeSettings = Join-Path $HOME ".claude\settings.json"
 $repoSettings = Get-Content -Raw (Join-Path $RepoDir "claude\settings.json") | ConvertFrom-Json

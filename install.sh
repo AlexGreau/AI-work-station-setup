@@ -37,6 +37,46 @@ for skill in "$REPO_DIR"/skills/*/; do
 done
 echo "Skills installed to $SKILLS_TARGET"
 
+# --- User instructions (which-skill-when section, merged into ~/.claude/CLAUDE.md) ---
+USER_CLAUDE="$HOME/.claude/CLAUDE.md"
+CLAUDE_SRC="$REPO_DIR/CLAUDE.md"
+MARKER_START="<!-- ai-work-station-setup:start -->"
+MARKER_END="<!-- ai-work-station-setup:end -->"
+mkdir -p "$HOME/.claude"
+if [[ -f "$USER_CLAUDE" ]]; then
+  backup="$USER_CLAUDE.bak-$(date +%Y%m%d-%H%M%S)"
+  cp "$USER_CLAUDE" "$backup"
+  echo "Backed up existing user instructions to $backup"
+  if grep -qF "$MARKER_START" "$USER_CLAUDE" && grep -qF "$MARKER_END" "$USER_CLAUDE"; then
+    tmp="$(mktemp)"
+    awk -v start="$MARKER_START" -v end="$MARKER_END" -v src="$CLAUDE_SRC" '
+      { sub(/\r$/, "") }
+      $0 == start {
+        while ((getline line < src) > 0) print line
+        close(src)
+        skip = 1
+        next
+      }
+      skip && $0 == end { skip = 0; next }
+      !skip { print }
+    ' "$USER_CLAUDE" > "$tmp"
+    mv "$tmp" "$USER_CLAUDE"
+  else
+    if [[ -s "$USER_CLAUDE" ]]; then
+      # Command substitution strips trailing newlines, so check the raw last byte.
+      lasthex="$(tail -c 1 "$USER_CLAUDE" | od -An -tx1 | tr -d '[:space:]')"
+      if [[ "$lasthex" != "0a" ]]; then
+        printf '\n' >> "$USER_CLAUDE"
+      fi
+      printf '\n' >> "$USER_CLAUDE"
+    fi
+    cat "$CLAUDE_SRC" >> "$USER_CLAUDE"
+  fi
+else
+  cp "$CLAUDE_SRC" "$USER_CLAUDE"
+fi
+echo "User instructions merged into $USER_CLAUDE"
+
 # --- Settings + plugins (merged into ~/.claude/settings.json; Claude installs plugins on next start) ---
 CLAUDE_SETTINGS="$HOME/.claude/settings.json"
 if command -v jq >/dev/null; then
