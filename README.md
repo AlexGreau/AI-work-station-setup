@@ -7,6 +7,7 @@ My Claude Code + Zed setup: my own skills plus a curated list of third-party plu
 ```
 skills/                 Claude Code skills, mine plus selected third-party ones (one folder per skill, each with a SKILL.md)
 claude/settings.json    Claude Code settings (model, tui, theme) and curated plugins, merged into ~/.claude/settings.json
+CLAUDE.md               Which skill when, merged into ~/.claude/CLAUDE.md
 zed/settings.*.json     Zed editor settings (Git Bash terminal on Windows)
 install.ps1             Installer for Windows (PowerShell)
 install.sh              Installer for macOS / Linux / WSL
@@ -45,7 +46,7 @@ Then restart Zed, open a Claude Agent thread (agent panel → `+` → Claude Age
 
 By default skills go to `~/.claude/skills/` (available in every project). With the project option they go to `<project>/.claude/skills/` and exist only there.
 
-The installer backs up `~/.claude/settings.json` before adding plugins (your other settings are kept), and backs up any existing Zed `settings.json` before replacing it (`settings.json.bak-<timestamp>`).
+The installer backs up `~/.claude/settings.json` before adding plugins (your other settings are kept), merges the which-skill-when section of `CLAUDE.md` into `~/.claude/CLAUDE.md` (backing that file up first; your other instructions stay), and backs up any existing Zed `settings.json` before replacing it (`settings.json.bak-<timestamp>`).
 
 ## Add a skill
 
@@ -75,6 +76,10 @@ git pull
 | grill-me | /grill-me | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | grilling | Model-invoked, called by grill-me | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | doubt-driven-development | Model-invoked, for non-trivial decisions | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |
+| refactoring-ui | Model-invoked for colour, type, spacing, layout | [wondelai/skills@436074a61568d7805e94607bdedec4a73784a6da](https://github.com/wondelai/skills/tree/436074a61568d7805e94607bdedec4a73784a6da/refactoring-ui) |
+| ux-heuristics | Model-invoked for usability review | [wondelai/skills@436074a61568d7805e94607bdedec4a73784a6da](https://github.com/wondelai/skills/tree/436074a61568d7805e94607bdedec4a73784a6da/ux-heuristics) |
+| ux-accessibility | Model-invoked for contrast, keyboard, screen readers | [Pixel-Ridge/ux-research-skills@9a41da487a5796821f3145693cc62dcfacb85671](https://github.com/Pixel-Ridge/ux-research-skills/tree/9a41da487a5796821f3145693cc62dcfacb85671/skills/ux-accessibility) |
+| ux-patterns | Model-invoked for tables, forms, empty states, errors, loading | [Pixel-Ridge/ux-research-skills@9a41da487a5796821f3145693cc62dcfacb85671](https://github.com/Pixel-Ridge/ux-research-skills/tree/9a41da487a5796821f3145693cc62dcfacb85671/skills/ux-patterns) |
 
 ## Curated plugins
 
@@ -113,4 +118,4 @@ Manual equivalent, inside Claude Code:
 
 - **Claude login**: per machine, run `/login` in a Claude Agent thread.
 - **Git for Windows**: needed for the Git Bash terminal setting. Install from https://git-scm.com.
-- **Project-specific config** (`CLAUDE.md`, `.claude/settings.json` permissions): keep those in each project's own repo.
+- **Project-specific config** (a project's own `CLAUDE.md`, `.claude/settings.json` permissions): keep those in each project's own repo. The user-level which-skill-when section lives in this repo's `CLAUDE.md` and is merged into `~/.claude/CLAUDE.md`.
