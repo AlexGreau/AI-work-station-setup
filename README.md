@@ -42,9 +42,25 @@ Then restart Zed, open a Claude Agent thread (agent panel → `+` → Claude Age
 | Want to…                                   | Windows                          | macOS / Linux                    |
 | ------------------------------------------ | -------------------------------- | -------------------------------- |
 | Install skills into one project only        | `.\install.ps1 -Project C:\path` | `./install.sh --project ~/path`  |
+| Scaffold the three project-level skills     | `.\install.ps1 -InitProject C:\path` | `./install.sh --init-project ~/path` |
 | Leave Zed settings alone                    | `.\install.ps1 -SkipZed`         | `./install.sh --skip-zed`        |
 
 By default skills go to `~/.claude/skills/` (available in every project). With the project option they go to `<project>/.claude/skills/` and exist only there.
+
+### Customize project-level skills
+
+`/design-principles`, `/project-goals`, and `/empirical-research` are project-level. The copies in this repo are templates. After a workstation install, scaffold them into each product repo, then tailor the first two to that project:
+
+```bash
+./install.sh --init-project ~/code/my-app
+# Windows: .\install.ps1 -InitProject C:\code\my-app
+```
+
+`--init-project` / `-InitProject` copies the three skills into `<project>/.claude/skills/` and leaves any copy that is already there. It does not reinstall the workstation. If you run the installer interactively from inside a git repo (other than this one), it asks whether to scaffold those skills into the current directory. Non-interactive runs skip the prompt and print the command above.
+
+Then open the project and run `/design-principles` and `/project-goals`. If a skill is still a template, the agent stops, drafts proposals from the repo README, ADRs, and docs, and customizes it with you. Write the result to that repo's `.claude/skills/`; do not put project-specific principles or goals in `~/.claude/skills/`. After that, `/empirical-research` checks new asks against the customized copies and against real code, benchmarks, or a small experiment.
+
+Re-running `--project` / `-Project` keeps existing copies of these three skills so a later install does not wipe customization. Other skills are still replaced.
 
 The installer backs up `~/.claude/settings.json` before adding plugins (your other settings are kept), merges the which-skill-when section of `CLAUDE.md` into `~/.claude/CLAUDE.md` (backing that file up first; your other instructions stay), and backs up any existing Zed `settings.json` before replacing it (`settings.json.bak-<timestamp>`).
 
@@ -73,6 +89,9 @@ git pull
 | Skill | Invoke with | Source |
 | ----- | ----------- | ------ |
 | commit-style | Model-invoked on every commit: `feat/fix/chore/docs/style: <≤10 words>`, no AI attribution | mine |
+| design-principles | /design-principles — customize per project before use | mine, after poteto's elemental skills |
+| project-goals | /project-goals — customize per project before use | mine, after poteto's elemental skills |
+| empirical-research | /empirical-research — check new asks against the two skills above | mine, after poteto's elemental skills |
 | grill-me | /grill-me | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | grilling | Model-invoked, called by grill-me | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | doubt-driven-development | Model-invoked, for non-trivial decisions | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) |
@@ -118,4 +137,4 @@ Manual equivalent, inside Claude Code:
 
 - **Claude login**: per machine, run `/login` in a Claude Agent thread.
 - **Git for Windows**: needed for the Git Bash terminal setting. Install from https://git-scm.com.
-- **Project-specific config** (a project's own `CLAUDE.md`, `.claude/settings.json` permissions): keep those in each project's own repo. The user-level which-skill-when section lives in this repo's `CLAUDE.md` and is merged into `~/.claude/CLAUDE.md`.
+- **Project-specific config** (a project's own `CLAUDE.md`, `.claude/settings.json` permissions, and customized `/design-principles` and `/project-goals`): keep those in each project's own repo. The user-level which-skill-when section lives in this repo's `CLAUDE.md` and is merged into `~/.claude/CLAUDE.md`.
